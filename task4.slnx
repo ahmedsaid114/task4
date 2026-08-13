@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Account_Class/Account_Class.csproj" />
+  <Project Path="Exception_handling/Exception_handling.csproj" />
+  <Project Path="Exception_handling1/Exception_handling1.csproj" />
+  <Project Path="maintask1/maintask1.csproj" />
+  <Project Path="task4/task4.csproj" />
+</Solution>

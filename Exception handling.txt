@@ -1,0 +1,234 @@
+يعني إيه Exception Handling؟
+
+ببساطة، Exception Handling يعني إزاي برنامجك يتعامل مع الـ errors أو المشاكل اللي ممكن تحصل أثناء تشغيل البرنامج، من غير ما البرنامج يقع ويقفل فجأة.
+
+مثلاً لو المستخدم دخل كلمة وإنت مستني رقم، أو حاولت تقسم رقم على صفر، أو حاولت تفتح File مش موجود، هنا ممكن يحصل Exception.
+
+الفكرة إننا بدل ما البرنامج ينهار، نمسك الـ Exception ونتعامل معاه بطريقة مناسبة ونطلع للمستخدم رسالة مفهومة.
+
+يعني إيه Exception؟
+
+الـ Exception هو مشكلة بتحصل أثناء Runtime، يعني البرنامج ممكن يكون اتعمله Compile عادي، لكن المشكلة تظهر وإنت بتشغله.
+
+مثال مشهور:
+
+int x = 10;
+int y = 0;
+int result = x / y;
+
+هنا هيحصل DivideByZeroException لأن مينفعش نقسم على صفر.
+
+try و catch
+
+أهم حاجتين في Exception Handling هما try و catch.
+
+الـ try بنحط جواه الكود اللي إحنا متوقعين إنه ممكن يعمل Exception.
+
+والـ catch بنحط جواه الكود اللي هيتنفذ لو حصل Exception.
+
+مثال:
+
+try
+{
+    int x = 10;
+    int y = 0;
+    int result = x / y;
+}
+catch
+{
+    Console.WriteLine("مينفعش تقسم على صفر");
+}
+
+يعني البرنامج يجرب الكود اللي جوه try، ولو حصلت مشكلة يروح للـ catch بدل ما البرنامج يقفل.
+
+catch مع Exception
+
+ممكن نمسك الـ Exception نفسه في متغير:
+
+catch (Exception ex)
+{
+    Console.WriteLine(ex.Message);
+}
+
+هنا ex ده object من نوع Exception، و Message بتجيب رسالة الخطأ.
+
+مثال:
+
+try
+{
+    int number = int.Parse("Ahmed");
+}
+catch (Exception ex)
+{
+    Console.WriteLine(ex.Message);
+}
+
+هنا int.Parse مش هيعرف يحول Ahmed لرقم، فهتحصل FormatException، والـ catch هيمسكها.
+
+أنواع Exceptions مشهورة
+
+في C# فيه أنواع كتير من الـ Exceptions، ومن أشهرهم:
+
+1. DivideByZeroException
+بتحصل لما تحاول تقسم على صفر.
+
+2. FormatException
+بتحصل لما تحاول تحول قيمة بصيغة غلط، زي تحويل "Ahmed" لـ int.
+
+3. NullReferenceException
+بتحصل لما تحاول تستخدم object قيمته null.
+
+4. IndexOutOfRangeException
+بتحصل لما تحاول تدخل على index مش موجود في Array.
+
+5. FileNotFoundException
+بتحصل لما تحاول تتعامل مع File مش موجود.
+
+إزاي أعمل أكتر من catch؟
+
+ممكن يكون عندك أكتر من نوع Exception، وساعتها تعمل أكتر من catch.
+
+مثال:
+
+try
+{
+    int number = int.Parse(Console.ReadLine());
+    int result = 100 / number;
+}
+catch (FormatException)
+{
+    Console.WriteLine("دخل رقم صح");
+}
+catch (DivideByZeroException)
+{
+    Console.WriteLine("مينفعش تدخل صفر");
+}
+catch (Exception)
+{
+    Console.WriteLine("حصل Error غير متوقع");
+}
+
+الـ catch الأخير Exception يعتبر General catch، وبيمسك أي Exception تاني مش اتعمله catch مخصوص.
+
+finally
+
+الـ finally بلوك بيتنفذ سواء حصل Exception أو محصلش.
+
+مثال:
+
+try
+{
+    Console.WriteLine("Try");
+}
+catch
+{
+    Console.WriteLine("Catch");
+}
+finally
+{
+    Console.WriteLine("Finally");
+}
+
+الـ finally مفيد جدًا في الحاجات اللي لازم تتعمل في الآخر، زي إنك تقفل File أو Database Connection.
+
+throw
+
+الـ throw بنستخدمه لما إحنا بنفسنا عايزين نعمل Exception.
+
+مثال:
+
+if (age < 0)
+{
+    throw new Exception("Age cannot be negative");
+}
+
+هنا لو age أقل من صفر، إحنا بنقول للبرنامج: اعمل Exception بالرسالة دي.
+
+وممكن نمسك الـ Exception ده باستخدام try/catch.
+
+مثال كامل
+
+ده مثال عملي يجمع الكلام كله:
+
+try
+{
+    Console.Write("Enter your age: ");
+    int age = int.Parse(Console.ReadLine());
+
+    if (age < 0)
+    {
+        throw new Exception("Age cannot be negative");
+    }
+
+    Console.WriteLine($"Your age is {age}");
+}
+catch (FormatException)
+{
+    Console.WriteLine("يا صاحبي دخل رقم مش كلام");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"حصل Error: {ex.Message}");
+}
+finally
+{
+    Console.WriteLine("خلصنا البرنامج");
+}
+
+لو المستخدم دخل 20، الكود هيكمل عادي.
+
+لو دخل Ahmed، هيمسك FormatException.
+
+لو دخل -5، الـ throw هيعمل Exception والـ catch هيمسكه.
+
+نقطة مهمة جدًا
+
+مش معنى إنك عرفت Exception Handling إنك تحط try/catch حوالين كل سطر في البرنامج.
+
+استخدمه في الأماكن اللي فعلًا متوقع يحصل فيها Exception أو محتاج تتعامل مع Error بشكل مناسب.
+
+وكمان الأفضل إنك تمسك الـ Exception المحدد الأول، وبعده الـ Exception العام:
+
+catch (FormatException)
+{
+}
+
+catch (Exception)
+{
+}
+
+لأن Exception العام ممكن يمسك أنواع كتير.
+
+الخلاصة
+
+احفظها كده:
+
+try
+= جرب الكود ده.
+
+catch
+= لو حصل Exception، اتعامل معاه هنا.
+
+finally
+= نفذ ده في الآخر سواء حصل Exception أو لأ.
+
+throw
+= أنا بنفسي عايز أعمل Exception.
+
+Exception
+= المشكلة اللي حصلت أثناء تشغيل البرنامج.
+
+يعني الشكل الأساسي:
+
+try
+{
+    // Code ممكن يعمل Exception
+}
+catch (Exception ex)
+{
+    // التعامل مع الـ Error
+}
+finally
+{
+    // كود بيتنفذ في النهاية
+}
